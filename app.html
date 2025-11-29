@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bookmark Saver - App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- الشريط العلوي -->
+      <header class="top-bar">
+        <div class="logo">
+          <span class="logo-icon">📌</span>
+          <span class="logo-text" data-i18n="logo">Bookmark Saver</span>
+        </div>
+        <div class="user-area">
+  <button id="lang-toggle" class="lang-btn">
+    <span id="lang-ar">AR</span> | <span id="lang-en">EN</span>
+  </button>
+  <span class="user-name" id="current-user-name"></span>
+  <button id="logout-btn" class="btn-ghost">تسجيل خروج</button>
+</div>
+
+      </header>
+
+      <!-- المحتوى الرئيسي -->
+      <main class="main-layout">
+        <!-- بانل معلومات بسيطة -->
+        <section class="info-panel">
+          <h1 data-i18n="title">روابطك في مكان واحد</h1>
+          <p data-i18n="subtitle">
+            أضف الروابط المهمة لك، صنّفها بأي أسماء تحب (تعليم، أدوات، ترفيه،
+            مشاريع...).
+          </p>
+          <ul class="features">
+            <li data-i18n="f1">
+              حفظ الروابط في قاعدة بيانات سحابية (Firestore).
+            </li>
+            <li data-i18n="f2">
+              عرض الروابط بشكل منظّم حسب التصنيف.
+            </li>
+            <li data-i18n="f3">
+              إمكانية حذف وتعديل الروابط بسهولة.
+            </li>
+          </ul>
+        </section>
+
+        <!-- جزء التطبيق -->
+        <section class="auth-and-app">
+          <!-- كارد إضافة رابط -->
+          <div class="card">
+            <h2 style="margin-bottom: 10px; font-size: 1rem" data-i18n="addTitle">
+              إضافة رابط جديد
+            </h2>
+
+            <form id="add-bookmark-form" class="auth-form">
+              <div class="form-group">
+                <label for="bookmark-name" data-i18n="labelName">اسم الرابط</label>
+                <input
+                  type="text"
+                  id="bookmark-name"
+                  placeholder="مثال: شرح CSS Flexbox"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="bookmark-url" data-i18n="labelUrl">الرابط (URL)</label>
+                <input
+                  type="url"
+                  id="bookmark-url"
+                  placeholder="https://example.com/article"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="bookmark-category" data-i18n="labelCategory">
+                  التصنيف
+                </label>
+                <input
+                  type="text"
+                  id="bookmark-category"
+                  placeholder="تعليم، أدوات، ترفيه... أو أي اسم تكتبه"
+                  required
+                />
+                <p class="hint" data-i18n="categoryHint">
+                  يمكنك كتابة أي اسم تصنيف، مثلاً:
+                  تعليم، مشاريع، وظائف، أدوات...
+                </p>
+              </div>
+
+              <button type="submit" class="btn-primary" data-i18n="saveBtn">
+                حفظ الرابط
+              </button>
+              <p id="app-error" class="error-text"></p>
+            </form>
+          </div>
+
+          <!-- كارد عرض الروابط -->
+          <div class="card">
+            <h2 style="margin-bottom: 10px; font-size: 1rem" data-i18n="listTitle">
+              روابطك المحفوظة
+            </h2>
+
+            <!-- شريط أدوات: بحث + ترتيب -->
+            <div class="toolbar">
+              <input
+                type="text"
+                id="search-input"
+                class="search-input"
+                placeholder="ابحث في الروابط..."
+              />
+              <select id="sort-select" class="sort-select">
+                <option value="latest">الأحدث أولاً</option>
+                <option value="oldest">الأقدم أولاً</option>
+                <option value="name">الاسم (A-Z)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label data-i18n="filterLabel">تصفية حسب التصنيف</label>
+              <div id="categories" class="category-row"></div>
+              <p class="hint" data-i18n="filterHint">
+                اضغط على أي تصنيف لعرض روابطه فقط. تصنيف "الكل" يعرض كل الروابط.
+              </p>
+            </div>
+
+            <div id="bookmarks-list" class="bookmarks-list">
+              <!-- سيتم تعبئته بجافاسكربت -->
+            </div>
+          </div>
+        </section>
+      </main>
+
+     <footer class="contact-card" data-i18n-section="footer">
+  <h3 data-i18n="contactTitle">للتواصل مع المطوّر</h3>
+
+  <button onclick="window.location.href='mailto:waseemaljumah@gmail.com'" class="btn-email">
+    ✉️ <span data-i18n="contactEmail">إرسال بريد</span>
+  </button>
+</footer>
+
+    </div>
+
+    <!-- Firebase + App logic -->
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

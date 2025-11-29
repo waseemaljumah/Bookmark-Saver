@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bookmark Saver - Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <main class="main-layout">
+        <section class="auth-and-app">
+          <div class="card">
+            <header class="card-header">
+              <!-- زر اللغة AR | EN -->
+              <div class="user-area" style="justify-content: flex-end; margin-bottom: 8px">
+                <button id="lang-toggle" class="lang-btn">
+                  <span id="lang-ar">AR</span> | <span id="lang-en">EN</span>
+                </button>
+              </div>
+
+              <h1 class="logo-text">Bookmark Saver</h1>
+
+              <p class="subtitle" data-i18n="authSubtitle">
+                سجّل دخول بحسابك واحفظ روابطك تحت تصنيفات مختلفة، وارجع لها من أي
+                متصفح.
+              </p>
+
+              <ul class="features">
+                <li data-i18n="authFeature1">تسجيل دخول بحسابك الشخصي.</li>
+                <li data-i18n="authFeature2">حفظ الروابط في قاعدة بيانات سحابية.</li>
+                <li data-i18n="authFeature3">تصنيفات مرنة (تعليم، أدوات، ترفيه...).</li>
+              </ul>
+            </header>
+
+            <!-- التبويبات -->
+            <div class="tabs">
+              <button id="login-tab" class="tab active" data-i18n="loginTab">
+                تسجيل دخول
+              </button>
+              <button id="register-tab" class="tab" data-i18n="registerTab">
+                إنشاء حساب
+              </button>
+            
+            </div>
+
+            <!-- فورم إنشاء حساب -->
+            <form id="register-form" class="auth-form">
+              <div class="form-group">
+                <label for="register-name" data-i18n="nameLabel">الاسم</label>
+                <input
+                  type="text"
+                  id="register-name"
+                  placeholder="اسمك الكامل"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="register-email" data-i18n="emailLabel">الإيميل</label>
+                <input
+                  type="email"
+                  id="register-email"
+                  placeholder="example@gmail.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="register-password" data-i18n="passwordLabel">كلمة المرور</label>
+                <input
+                  type="password"
+                  id="register-password"
+                  placeholder="على الأقل 6 أحرف"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn-primary" data-i18n="registerBtn">
+                إنشاء حساب
+              </button>
+
+              <p class="helper-text">
+                <span data-i18n="haveAccountText">عندك حساب بالفعل؟</span>
+                <span id="go-login" class="link-text" data-i18n="goLogin">
+                  سجّل دخول
+                </span>
+              </p>
+
+              <p id="register-error" class="error-text"></p>
+            </form>
+
+            <!-- فورم تسجيل دخول -->
+            <form id="login-form" class="auth-form hidden">
+              <div class="form-group">
+                <label for="login-email" data-i18n="emailLabel">الإيميل</label>
+                <input
+                  type="email"
+                  id="login-email"
+                  placeholder="example@gmail.com"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="login-password" data-i18n="passwordLabel">كلمة المرور</label>
+                <input
+                  type="password"
+                  id="login-password"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+
+              <button type="submit" class="btn-primary" data-i18n="loginBtn">
+                دخول
+              </button>
+
+              <div class="form-group" style="margin-top: 8px">
+                <button
+                  type="button"
+                  id="google-btn"
+                  class="btn-secondary"
+                  data-i18n="googleLogin"
+                >
+                  تسجيل الدخول بحساب Google
+                </button>
+              </div>
+
+              <p class="helper-text">
+                <span data-i18n="forgotText">نسيت كلمة السر؟</span>
+                <span id="forgot-password" class="link-text" data-i18n="resetPassword">
+                  إعادة تعيين كلمة المرور
+                </span>
+              </p>
+
+              <p class="helper-text">
+                <span data-i18n="noAccountText">ما عندك حساب؟</span>
+                <span id="go-register" class="link-text" data-i18n="goRegister">
+                  أنشئ واحد الآن
+                </span>
+              </p>
+
+              <p id="login-error" class="error-text"></p>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/auth.js"></script>
+  </body>
+</html>

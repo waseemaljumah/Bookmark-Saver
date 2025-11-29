@@ -1,0 +1,445 @@
+/* ================= BASIC RESET ================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #1d4ed8 0, #020617 45%, #020617);
+  color: #e5e7eb;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* ================= APP SHELL ================= */
+
+.app-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: rgba(15, 23, 42, 0.95);
+  border-radius: 24px;
+  padding: 20px 24px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.9);
+}
+
+/* ================= HEADER ================= */
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  font-size: 1.4rem;
+}
+
+.logo-text {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 1.1rem;
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* زر اللغة AR | EN */
+.lang-btn {
+  background: #111827;
+  color: #e5e7eb;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  font-size: 0.8rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+#lang-ar,
+#lang-en {
+  opacity: 0.5;
+  font-weight: 600;
+}
+
+/* اللغة النشطة (بنفعّلها من JS لاحقاً) */
+#lang-ar.active,
+#lang-en.active {
+  opacity: 1;
+  color: #ffffff;
+}
+
+
+.user-email {
+  font-size: 0.85rem;
+  color: #9ca3af;
+}
+
+.btn-ghost {
+  border-radius: 999px;
+  border: 1px solid #4b5563;
+  background: transparent;
+  color: #e5e7eb;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.15s, border 0.15s;
+}
+
+.btn-ghost:hover {
+  background: #111827;
+  border-color: #6b7280;
+}
+
+/* ================= LAYOUT ================= */
+
+.main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+  gap: 20px;
+}
+
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ================= INFO PANEL ================= */
+
+.info-panel {
+  padding: 14px 10px 14px 0;
+}
+
+.info-panel h1 {
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.info-panel p {
+  color: #9ca3af;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+}
+
+.features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+}
+
+.features li::before {
+  content: "• ";
+  color: #38bdf8;
+}
+
+/* ================= AUTH & APP ================= */
+
+.auth-and-app {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.card {
+  background: #020617;
+  border-radius: 18px;
+  padding: 16px 16px 18px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.8);
+}
+
+/* ================= TABS ================= */
+
+.tabs {
+  display: flex;
+  background: #020617;
+  border-radius: 999px;
+  border: 1px solid #1f2937;
+  padding: 3px;
+  margin-bottom: 12px;
+}
+
+.tab {
+  flex: 1;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  padding: 7px 0;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #f9fafb;
+}
+
+/* ================= FORMS ================= */
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  font-size: 0.85rem;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+input[type="url"],
+select {
+  border-radius: 10px;
+  border: 1px solid #374151;
+  background: #020617;
+  color: #e5e7eb;
+  padding: 9px 11px;
+  font-size: 0.86rem;
+  outline: none;
+  transition: border 0.15s, box-shadow 0.15s;
+}
+
+input:focus,
+select:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px #38bdf8;
+}
+
+.btn-primary {
+  margin-top: 4px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #f9fafb;
+  padding: 9px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.1s;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(1px);
+}
+
+.helper-text {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin-top: 2px;
+}
+
+.link-text {
+  color: #38bdf8;
+  cursor: pointer;
+}
+
+.link-text:hover {
+  text-decoration: underline;
+}
+
+.error-text {
+  font-size: 0.8rem;
+  color: #f97373;
+  min-height: 16px;
+  margin-top: 2px;
+}
+
+/* ================= CATEGORY ROW ================= */
+
+.category-row {
+  display: flex;
+  gap: 8px;
+}
+
+.category-row select {
+  flex: 0.6;
+}
+
+.category-row input {
+  flex: 1;
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: #6b7280;
+  margin-top: 3px;
+}
+
+/* ================= BOOKMARKS ================= */
+
+.bookmarks-list {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.category-title {
+  margin-top: 10px;
+  margin-bottom: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.bookmark-item {
+  background: #020617;
+  border-radius: 12px;
+  padding: 9px 11px;
+  border: 1px solid #1f2937;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bookmark-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bookmark-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.bookmark-url {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  word-break: break-all;
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* كل أزرار الإجراءات (فتح / نسخ / تعديل / حذف) */
+.btn-open,
+.btn-copy,
+.btn-edit,
+.btn-delete {
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.8rem;
+  cursor: pointer;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 4px; /* مسافة صغيرة بين الإيموجي والنص لو حطيناه */
+}
+
+/* فتح */
+.btn-open {
+  background: #22c55e;
+  color: #022c22;
+}
+
+/* نسخ */
+.btn-copy {
+  background: #0ea5e9;
+  color: #e0f2fe;
+}
+
+/* تعديل */
+.btn-edit {
+  background: #6366f1;
+  color: #e0e7ff;
+}
+
+/* حذف */
+.btn-delete {
+  background: #ef4444;
+  color: #fef2f2;
+}
+
+.btn-open:hover,
+.btn-copy:hover,
+.btn-edit:hover,
+.btn-delete:hover {
+  opacity: 0.9;
+}
+
+/* ===== Contact Card ===== */
+
+.contact-card {
+  margin-top: 30px;
+  background: #020617;
+  border: 1px solid #1f2937;
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.7);
+}
+
+.contact-card h3 {
+  margin-bottom: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e5e7eb;
+}
+
+.btn-email {
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #fff;
+  border: none;
+  padding: 9px 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.btn-email:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+
+/* ================= HELPERS ================= */
+
+.hidden {
+  display: none !important;
+}
